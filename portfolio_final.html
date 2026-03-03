@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Marco Lazzati - Ingegnere dell'Informazione</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #666666;
+            --accent: #589632;
+            --accent-light: #7fb047;
+            --accent-dark: #3d6b23;
+            --light: #ffffff;
+            --gray-light: #fafafa;
+            --gray-mid: #e5e5e5;
+            --text: #1a1a1a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-mid);
+            z-index: 1000;
+            padding: 1.2rem 0;
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section with Slideshow */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 4rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.88));
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--accent-light), var(--accent));
+            z-index: 2;
+        }
+
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-profile {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-profile-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border: 4px solid white;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-profile h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .badge-container {
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .badges-professional,
+        .badges-education {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .qgis-badge, .engineer-badge, .emergency-badge {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: white;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .education-badge {
+            position: relative;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .education-badge .badge-short {
+            display: block;
+        }
+
+        .education-badge .badge-full {
+            display: none;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .education-badge:hover {
+            background: linear-gradient(135deg, #60a5fa, #93c5fd);
+            padding: 1.2rem 1.5rem;
+        }
+
+        .education-badge:hover .badge-short {
+            display: none;
+        }
+
+        .education-badge:hover .badge-full {
+            display: block;
+            opacity: 1;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: var(--light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(88, 150, 50, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(88, 150, 50, 0.4);
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
+            border-radius: 2px;
+        }
+
+        /* Blue accent for Projects section */
+        #projects h2::after {
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+        }
+
+        /* Orange accent for Experience section */
+        #experience h2::after {
+            background: linear-gradient(90deg, #ea580c, #fb923c);
+        }
+
+        /* Purple accent for Blog section */
+        #blog h2::after {
+            background: linear-gradient(90deg, #7c3aed, #a78bfa);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .about-highlights {
+            background: var(--gray-light);
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            border-left: 4px solid var(--accent);
+        }
+
+        .about-highlights::before {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            border-radius: 10px;
+            opacity: 0.1;
+        }
+
+        .highlight-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--gray-mid);
+        }
+
+        .highlight-item:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .highlight-item p {
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+
+        /* Skills Section - All visible without scrolling */
+        #skills {
+            background: var(--gray-light);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(88, 150, 50, 0.15);
+            border-color: var(--accent-light);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .skill-card h3::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        .skill-card:nth-child(1) h3::before {
+            background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .skill-card:nth-child(2) h3::before {
+            background: #f59e0b;
+            box-shadow: 0 0 15px #f59e0b;
+        }
+
+        .skill-card:nth-child(3) h3::before {
+            background: #3b82f6;
+            box-shadow: 0 0 15px #3b82f6;
+        }
+
+        .skill-card:nth-child(4) h3::before {
+            background: #8b5cf6;
+            box-shadow: 0 0 15px #8b5cf6;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            padding: 1rem 0;
+            color: var(--text);
+            font-size: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+            transition: padding-left 0.3s;
+        }
+
+        .skill-card li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-card li:hover {
+            padding-left: 10px;
+            color: var(--accent);
+        }
+
+        /* Projects Section - Clickable cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--gray-mid);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(37, 99, 235, 0.2);
+        }
+
+        .project-content {
+            padding: 3rem;
+        }
+
+        .project-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .project-content p {
+            color: var(--text);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1.2rem;
+            background: var(--gray-light);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+
+        #projects .tag:first-child {
+            background: #3b82f6;
+            color: white;
+        }
+
+        #about .tag:first-child,
+        #skills .tag:first-child {
+            background: var(--accent);
+            color: white;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Project Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 4rem 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 4rem;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            background: var(--gray-light);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .modal-content .project-detail {
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .modal-content .project-detail h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .modal-content .project-detail p {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content .project-detail ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content .project-detail li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Experience Timeline */
+        #experience {
+            background: var(--gray-light);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            background: var(--light);
+            padding: 3rem;
+            padding-left: 5rem;
+            border-radius: 20px;
+            border-left: 4px solid #f97316;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 3rem;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #f97316;
+            box-shadow: 0 0 0 4px var(--light);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .timeline-item .date {
+            color: #f97316;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .blog-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--gray-mid);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(124, 58, 237, 0.2);
+        }
+
+        .blog-content {
+            padding: 3rem;
+        }
+
+        .blog-date {
+            color: #8b5cf6;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .blog-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .blog-excerpt {
+            color: var(--text);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .read-more {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 1rem;
+        }
+
+        .read-more::after {
+            content: '→';
+        }
+
+        /* Testimonials */
+        #testimonials {
+            background: var(--gray-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-text {
+            color: var(--text);
+            font-style: italic;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-author {
+            border-top: 1px solid var(--gray-mid);
+            padding-top: 1.5rem;
+        }
+
+        .author-info strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .author-info span {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: var(--gray-light);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .contact-item p {
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            background: var(--gray-light);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid var(--gray-mid);
+            background: var(--light);
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 10px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--light);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content-wrapper {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-profile h1 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 6rem 3rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero-profile h1 {
+                font-size: 1.5rem;
+            }
+
+            .badge-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            nav .container {
+                padding: 0 2rem;
+            }
+
+            .modal-content {
+                padding: 2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Portfolio Marco Lazzati</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Chi Sono</a></li>
+                <li><a href="#skills">Competenze</a></li>
+                <li><a href="#projects">Progetti</a></li>
+                <li><a href="#experience">Esperienza</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#testimonials">Testimonial</a></li>
+                <li><a href="#contact">Contatti</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Profile Photo and Slideshow -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-slide active" style="background-image: url('map_background.png');"></div>
+            <div class="hero-slide" style="background-image: url('map_background.png');"></div>
+            <div class="hero-slide" style="background-image: url('map_background.png');"></div>
+        </div>
+        <div class="hero-content-wrapper">
+            <div class="hero-profile">
+                <div class="hero-profile-image">
+                    <img src="profile.jpg" alt="Ing. Ph.D. Marco Lazzati">
+                </div>
+                <h1>Marco Lazzati</h1>
+            </div>
+            <div class="hero-text">
+                <div class="badge-container">
+                    <div class="badges-professional">
+                        <div class="qgis-badge">✦ QGIS Specialist</div>
+                        <div class="engineer-badge">✦ Information Engineer</div>
+                        <div class="emergency-badge">✦ Emergency Management</div>
+                    </div>
+                    <div class="badges-education">
+                        <div class="education-badge">
+                            <span class="badge-short">✦ Ph.D.</span>
+                            <span class="badge-full">✦ Ph.D. in Safety, Resilience and Vulnerability</span>
+                        </div>
+                        <div class="education-badge">
+                            <span class="badge-short">✦ Master</span>
+                            <span class="badge-full">✦ Master in Engineering for Natural Risk Management - UniGe</span>
+                        </div>
+                        <div class="education-badge">
+                            <span class="badge-short">✦ Bachelor</span>
+                            <span class="badge-full">✦ Bachelor Degree in Engineering of Security in Workplace and Environment</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="description">Specialist in QGIS and ELC (Emergency Limit Conditions) analysis. Territorial analysis and strategic planning for small and large municipalities. Experience in national and international projects.</p>
+                <a href="#contact" class="cta-button">Contacts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content fade-in">
+            <div class="about-text">
+                <p>Hello, I am Marco Lazzati, Licensed Information Engineer specialized in CLE (Condition of Limit Emergency) analysis, natural hazard data management, and urban resilience.  I combine a solid technical background in territorial vulnerability assessment with strong expertise in developing digital decision support systems (DSS).</p>
+                <p>I am an advanced expert in QGIS, Python-based process automation, and the development of custom plugins
+                    and automated workflows. My experience, gained in international contexts (Portugal, Montenegro, and
+                    Sweden) and through close operational collaboration with the Civil Protection of the Municipality of Genoa,
+                    allows me to translate complex scientific analyses into practical, immediate solutions for emergency planning.</p>
+                <p>By merging academic rigor with a proactive mindset, I aim to innovate risk mitigation methodologies through
+                    the seamless integration of data and automation.</p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-item">
+                    <strong>Professional Qualification</strong>
+                    <p>Information Engineer - Licensed</p>
+                </div>
+                <div class="highlight-item">
+                    <strong>Spacialisations</strong>
+                    <p>Ph.D. in Emergency Plans integrated in GIS</p>
+                </div>
+                <div class="highlight-item">
+                    <strong>Case studies</strong>
+                    <p>Genoa (Italy) and Berane (Montenegro)</p>
+                </div>
+                <div class="highlight-item">
+                    <strong>Focus</strong>
+                    <p>ATerritorial analysis and emergency planning</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section - All 4 visible -->
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <h3>GIS & Spatial Analysis</h3>
+                <ul>
+                    <li>Advanced use of QGIS</li>
+                    <li>Territorial analysis</li>
+                    <li>Cigital cartography</li>
+                    <li>Modellazione spaziale</li>
+                    <li>Georeferenced database</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>Emergency Management</h3>
+                <ul>
+                    <li>Strategic Plannging</li>
+                    <li>Risk analysis</li>
+                    <li>Resilience analysis</li>
+                    <li>Civil Protection actions</li>
+                    <li>Civil Protection collaboration</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>Skill Tech</h3>
+                <ul>
+                    <li>Python for GIS (PyGis)</li>
+                    <li>Spatial database</li>
+                    <li>Data analyst</li>
+                    <li>QGIS PlugIn and flow</li>
+                </ul>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>Research</h3>
+                <ul>
+                    <li>Research methodology</li>
+                    <li>Technical reports</li>
+                    <li>Scientific publications</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section - Clickable -->
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in" onclick="openProjectModal('genova')">
+                <div class="project-content">
+                    <h3>Genoa's Emergency System</h3>
+                    <p>Development of an integrated system for urban emergency management in the city of Genoa, using QGIS for land analysis and intervention planning.</p>
+                    <div class="project-tags">
+                        <span class="tag">QGIS</span>
+                        <span class="tag">Emergency plan</span>
+                        <span class="tag">Civil Protection</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card fade-in" onclick="openProjectModal('berane')">
+                <div class="project-content">
+                    <h3>Berane Case Study</h3>
+                    <p>Territorial analysis and development of strategies for emergency management in the municipality of Berane (Montenegro), with a focus on small to medium-sized urban contexts.</p>
+                    <div class="project-tags">
+                        <span class="tag">International</span>
+                        <span class="tag">GIS</span>
+                        <span class="tag">Research</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card fade-in" onclick="openProjectModal('phd')">
+                <div class="project-content">
+                    <h3>Ph.D. in Security, Risk and Vulnerability</h3>
+                    <p>Advanced research on the application of GIS systems for emergency management in municipalities of different sizes, with the development of innovative methodologies.</p>
+                    <div class="project-tags">
+                        <span class="tag">PhD</span>
+                        <span class="tag">Rsearch and application</span>
+                        <span class="tag">Innovation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modals -->
+    <div id="modal-genova" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('genova')">×</button>
+            <h2>Sistema Emergenze Genova</h2>
+            <div class="project-detail">
+                <h3>Descrizione del Progetto</h3>
+                <p>Il progetto Sistema Emergenze Genova rappresenta un innovativo approccio alla gestione delle emergenze urbane in una delle città più complesse d'Italia dal punto di vista morfologico e urbanistico.</p>
+                
+                <h3>Obiettivi</h3>
+                <ul>
+                    <li>Sviluppo di un sistema GIS integrato per il monitoraggio del territorio</li>
+                    <li>Mappatura dettagliata delle infrastrutture critiche e delle zone a rischio</li>
+                    <li>Implementazione di protocolli di risposta rapida alle emergenze</li>
+                    <li>Coordinamento tra diversi enti (Protezione Civile, Vigili del Fuoco, Comune)</li>
+                </ul>
+
+                <h3>Metodologia</h3>
+                <p>Utilizzando QGIS come piattaforma principale, ho sviluppato layer informativi multipli che integrano dati topografici, demografici e infrastrutturali. Il sistema permette analisi predittive e simulazioni di scenari di emergenza.</p>
+
+                <h3>Risultati</h3>
+                <p>Il sistema ha permesso una riduzione significativa dei tempi di risposta alle emergenze e ha fornito uno strumento decisionale fondamentale per la pianificazione urbana e la gestione del rischio.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-berane" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('berane')">×</button>
+            <h2>Caso Studio Berane (Montenegro)</h2>
+            <div class="project-detail">
+                <h3>Contesto</h3>
+                <p>Berane è un comune montenegrino di medie dimensioni che presenta caratteristiche territoriali uniche e sfide specifiche nella gestione delle emergenze. Questo progetto rappresenta un'applicazione internazionale delle metodologie sviluppate durante il mio dottorato.</p>
+                
+                <h3>Sfide Affrontate</h3>
+                <ul>
+                    <li>Adattamento delle metodologie a un contesto internazionale con normative diverse</li>
+                    <li>Gestione di dati geografici con standard diversi da quelli italiani</li>
+                    <li>Collaborazione con autorità locali in lingua straniera</li>
+                    <li>Analisi di rischi specifici del territorio montenegrino</li>
+                </ul>
+
+                <h3>Approccio Metodologico</h3>
+                <p>L'approccio ha previsto una fase iniziale di raccolta dati sul campo, seguita dall'implementazione di un sistema GIS scalabile e adattabile alle esigenze locali. Particolare attenzione è stata dedicata alla formazione del personale locale.</p>
+
+                <h3>Impatto</h3>
+                <p>Il progetto ha dimostrato la validità e la replicabilità del modello sviluppato, offrendo al comune di Berane uno strumento moderno ed efficace per la gestione delle emergenze urbane.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-phd" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('phd')">×</button>
+            <h2>Dottorato di Ricerca</h2>
+            <div class="project-detail">
+                <h3>Tema di Ricerca</h3>
+                <p>La ricerca di dottorato si è concentrata sullo sviluppo di metodologie innovative per l'applicazione di sistemi GIS nella gestione delle emergenze urbane, con particolare attenzione alla scalabilità delle soluzioni per comuni di diverse dimensioni.</p>
+                
+                <h3>Contributi Scientifici</h3>
+                <ul>
+                    <li>Sviluppo di un framework metodologico per l'analisi del rischio urbano</li>
+                    <li>Implementazione di algoritmi di ottimizzazione per la localizzazione di risorse</li>
+                    <li>Studio comparativo tra contesti urbani di diverse dimensioni</li>
+                    <li>Pubblicazione di articoli su riviste scientifiche internazionali</li>
+                </ul>
+
+                <h3>Metodologia di Ricerca</h3>
+                <p>La ricerca ha combinato approcci quantitativi e qualitativi, integrando analisi spaziali avanzate con studi di caso approfonditi. L'utilizzo di QGIS come piattaforma principale ha permesso di sviluppare soluzioni open source replicabili.</p>
+
+                <h3>Applicazioni Pratiche</h3>
+                <p>I risultati della ricerca sono stati applicati con successo nei progetti di Genova e Berane, dimostrando l'efficacia pratica delle metodologie sviluppate e la loro applicabilità a contesti diversi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <h3>Ph.D. in Security, Risk and Vulnerability</h3>
+                <div class="date">2023 - 2026</div>
+                <p>Specialization in the use of QGIS for emergency management in urban settings. Development of innovative methodologies for territorial analysis and strategic planning.</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <h3>Genoa Project</h3>
+                <div class="date">2023 - 2026</div>
+                <p>Coordination and development of GIS systems for urban emergency management in the city of Genoa. Collaboration with public bodies and civil protection.</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <h3>International Collaboration - Montenegro</h3>
+                <div class="date">Apr. 2025 - Jul. 2025</div>
+                <p>Berane case study: territorial analysis and development of strategies for emergency management in an international context.</p>
+            </div>
+            <div class="timeline-item fade-in">
+                <h3>Registration Register of Engineers</h3>
+                <div class="date">2023</div>
+                <p>Registration in the register of Engineers in the category "Information Engineer", professional qualification.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <h2>Blog & Updates</h2>
+        <div class="blog-grid">
+            <div class="blog-card fade-in">
+                <div class="blog-content">
+                    <div class="blog-date">Publication Date: under review</div>
+                    <h3>Title 1</h3>
+                    <p class="blog-excerpt">Description</p>
+                    <a href="#" class="read-more">Leggi tutto</a>
+                </div>
+            </div>
+            <div class="blog-card fade-in">
+                <div class="blog-content">
+                    <div class="blog-date">Publication Date: under review</div>
+                    <h3>Title 2</h3>
+                    <p class="blog-excerpt">Description</p>
+                    <a href="#" class="read-more">Leggi tutto</a>
+                </div>
+            </div>
+            <div class="blog-card fade-in">
+                <div class="blog-content">
+                    <div class="blog-date">Publication Date: under review</div>
+                    <h3>Title 3</h3>
+                    <p class="blog-excerpt">Description</p>
+                    <a href="#" class="read-more">Leggi tutto</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact me</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item fade-in">
+                    <strong>Email</strong>
+                    <p>marco.lazzati9@gmail.com</p>
+                </div>
+                <div class="contact-item fade-in">
+                    <strong>Cellphone</strong>
+                    <p>+39 334 563 1111</p>
+                </div>
+                <div class="contact-item fade-in">
+                    <strong>Location</strong>
+                    <p>Italy</p>
+                </div>
+                <div class="contact-item fade-in">
+                    <strong>LinkedIn</strong>
+                    <p>linkedin.com/in/marcolazzati</p>
+                </div>
+            </div>
+            <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Text</label>
+                    <textarea required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Invia Messaggio</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Marco Lazzati - Information Engineer. All rights reserved.</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thanks for your message!');
+            event.target.reset();
+        }
+
+        // Nav shadow on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Background slideshow
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Change slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Project modal functions
+        function openProjectModal(projectId) {
+            const modal = document.getElementById('modal-' + projectId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(projectId) {
+            const modal = document.getElementById('modal-' + projectId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on background click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.query
